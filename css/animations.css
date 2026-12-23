@@ -1,0 +1,225 @@
+/* ==========================================================================
+   Aesthetic CSS Animation Library & Micro-Interactions
+   Works seamlessly alongside Animate.css and functions 100% offline.
+   ========================================================================== */
+
+:root {
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --anim-duration: 0.75s;
+}
+
+/* ---------- Entrance Keyframes ---------- */
+@keyframes animFadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes animFadeDown {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -20px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes animFadeRight {
+  from {
+    opacity: 0;
+    transform: translate3d(-28px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes animSoftZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 16px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Continuous Ambient Keyframes ---------- */
+@keyframes animFloatGentle {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes animShadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.22;
+  }
+  50% {
+    transform: scale(0.9);
+    opacity: 0.14;
+  }
+}
+
+@keyframes animOrbDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  33% {
+    transform: translate3d(14px, -18px, 0) scale(1.04);
+  }
+  66% {
+    transform: translate3d(-10px, 12px, 0) scale(0.97);
+  }
+}
+
+/* ---------- Micro-Interaction Keyframes ---------- */
+@keyframes animHeartPop {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.38);
+  }
+  55% {
+    transform: scale(0.88);
+  }
+  80% {
+    transform: scale(1.12);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes animCartBounce {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-4px) scale(1.12);
+  }
+  70% {
+    transform: translateY(1px) scale(0.96);
+  }
+}
+
+@keyframes animSlideSwap {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* ---------- Utility Classes ---------- */
+.anim-fade-up {
+  opacity: 0;
+  animation: animFadeUp var(--anim-duration) var(--ease-out-expo) forwards;
+}
+
+.anim-fade-down {
+  opacity: 0;
+  animation: animFadeDown 0.65s var(--ease-out-expo) forwards;
+}
+
+.anim-fade-right {
+  opacity: 0;
+  animation: animFadeRight var(--anim-duration) var(--ease-out-expo) forwards;
+}
+
+.anim-soft-zoom {
+  opacity: 0;
+  animation: animSoftZoom 0.9s var(--ease-out-expo) forwards;
+}
+
+.anim-float {
+  animation:
+    animSoftZoom 0.95s var(--ease-out-expo) 0.2s both,
+    animFloatGentle 6s ease-in-out 1.15s infinite;
+}
+
+.anim-delay-1 { animation-delay: 0.08s; }
+.anim-delay-2 { animation-delay: 0.16s; }
+.anim-delay-3 { animation-delay: 0.24s; }
+.anim-delay-4 { animation-delay: 0.32s; }
+.anim-delay-5 { animation-delay: 0.42s; }
+.anim-delay-6 { animation-delay: 0.52s; }
+
+.is-swapping {
+  animation: animSlideSwap 0.45s var(--ease-out-expo) both;
+}
+
+.is-popping {
+  animation: animHeartPop 0.5s var(--ease-spring);
+}
+
+.is-bouncing {
+  animation: animCartBounce 0.45s var(--ease-spring);
+}
+
+/* ---------- Shimmer Hover Effect ---------- */
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 70%;
+  height: 100%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  transition: left 0.65s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.btn-shimmer:hover::after {
+  left: 140%;
+}
+
+/* ---------- Accessibility: Respect Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .anim-fade-up,
+  .anim-fade-down,
+  .anim-fade-right,
+  .anim-soft-zoom,
+  .anim-float {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
